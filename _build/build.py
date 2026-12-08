@@ -375,6 +375,7 @@ def layout(path, title, desc, body, schema=(), crumb=None, og_type="website", im
       <div class="footer-brand">
         <img src="/assets/logo/hamraah-horizontal-gold-foil.svg" alt="Hamraah Advisors" width="729" height="230">
         <p>Your global education partner</p>
+        <p>Founded by <a href="/rashida-ashraf">Rashida Ashraf</a></p>
       </div>
       <nav class="footer-nav" aria-label="Footer">{nav}<a href="/book">Book a session</a></nav>
       <div class="footer-contact">
@@ -762,6 +763,10 @@ def build():
             f.write(out)
         urls.append((path, priority, lastmod))
         print("built", filename)
+    # Hand-maintained standalone pages (not generated above)
+    for path, filename in (("/rashida-ashraf", "rashida-ashraf.html"),):
+        if os.path.exists(os.path.join(ROOT, filename)):
+            urls.append((path, "0.6", TODAY))
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for path, pr, lastmod in urls:
         sm.append(f"  <url><loc>{SITE}{path}</loc><lastmod>{lastmod}</lastmod><priority>{pr}</priority></url>")
